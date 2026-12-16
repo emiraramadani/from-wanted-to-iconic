@@ -1,0 +1,1366 @@
+@font-face {
+    font-family: 'CuteTypewriter-Regular';
+    src: url('assets/font/CuteTypewriter-Regular.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: '1913TypewriterCarbonNormal';
+    src: url('assets/font/1913TypewriterCarbonNormal.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+* {
+    font-family: 'CuteTypewriter-Regular'
+    
+}
+* {
+    cursor: url("assets/cursor.png") 14 14, auto;
+}
+::selection {
+    background: black;
+    color: black;
+}
+
+/* 01 — GRUNDEINSTELLUNGEN */
+:root { --black: #fffff9; --white: #040404; --red: #df1919; }
+* { box-sizing: border-box; }
+html { scroll-behavior: auto; }
+body { margin: 0; background: var(--black); color: var(--white); font-family: "Courier New", monospace; }
+a { color: inherit; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* 02 — HAUPTNAVIGATION */
+.site-header { position: sticky; top: 0; z-index: 100; background: var(--black); padding: 15px 22px; }
+.main-nav { background: #fffff9; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 50px 50px; }
+.main-nav a {
+    position: relative;
+    display: inline-block;
+    color: black;
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 3px 6px;
+    z-index: 1;
+}
+
+/* Primary navigation marker */
+.main-nav a::before {
+    content: "";
+    position: absolute;
+    left: -3px;
+    top: 5%;
+    width: 0;
+    height: 90%;
+    background: black;
+    z-index: -1;
+
+    /* Leicht unregelmässige Markerform */
+    clip-path: polygon(
+        1% 5%,
+        98% 0%,
+        100% 88%,
+        3% 100%
+    );
+
+    transform: rotate(-1deg);
+    transition: width 0.35s ease;
+}
+
+.main-nav a:hover::before,
+.main-nav a:focus-visible::before {
+    width: calc(100% + 6px);
+}
+
+/* Navigation text on hover and focus */
+.main-nav a:hover,
+.main-nav a:focus-visible {
+    color: black;
+}
+
+/* AKTIVER HAUPTMENÜPUNKT – MARKER */
+body:not(:has(.page:target, .narrative:target)) .nav-home::before,
+body:has(#home:target) .nav-home::before,
+body:has(#context:target) .nav-context::before,
+body:has(#archive:target) .nav-index::before,
+body:has(#narratives:target) .nav-narratives::before,
+body:has(.narrative:target) .nav-narratives::before {
+    width: calc(100% + 6px);
+}
+
+/* Textfarbe des aktiven Menüpunktes */
+body:not(:has(.page:target, .narrative:target)) .nav-home,
+body:has(#home:target) .nav-home,
+body:has(#context:target) .nav-context,
+body:has(#archive:target) .nav-index,
+body:has(#narratives:target) .nav-narratives,
+body:has(.narrative:target) .nav-narratives {
+    color: #fffff9;
+    background: transparent;
+}
+
+/* 03 — SEITENWECHSEL */
+.page {
+    display: none;
+    padding: 30px 0 60px;
+}
+
+/* Landingpage standardmässig anzeigen */
+#home {
+    display: flex;
+}
+
+/* Landingpage ausblenden, wenn eine andere Hauptseite aktiv ist */
+body:has(#context:target, #archive:target, #narratives:target, .narrative:target) #home {
+    display: none;
+}
+
+/* Hintergrundvideo */
+.home-video {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    z-index: 0;
+}
+
+/* Andere Hauptseiten anzeigen */
+#context:target,
+#archive:target,
+#narratives:target,
+body:has(.narrative:target) #narratives {
+    display: block;
+}
+
+.page h1 {
+    font-family: '1913TypewriterCarbonNormal';
+    letter-spacing: 10px;
+    font-size: clamp(80px, 7vw, 72px);
+    line-height: 1;
+    margin: 24px 0 62px;
+    padding-bottom: 5%;
+text-align: center;
+}
+
+/* 04 — LANDINGPAGE */
+.home-page {
+    min-height: calc(100vh - 70px);
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+    text-align: center;
+    color: #fffff9;
+}
+
+
+
+.home-page p {
+    font-size: 18px;
+    max-width: 40rem;
+}
+
+/* 05 — CONTEXT */
+#context {
+    color: #050505;
+    padding: 200px 22px 60px;
+}
+
+
+.content-block {
+    max-width: none;
+    margin: 0;
+    color: #000000;
+}
+.content-block h2 {
+    font-size: 18px;
+    color: #000000;
+}
+.content-block p {
+    line-height: 1.2;
+    letter-spacing: -.03em;
+    color: #000000;
+   /* text-transform: uppercase;*/
+}
+/* CONTEXT — About links, Inhalte rechts */
+
+.context-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 4.5vw;
+    align-items: start;
+    width: 100%;
+}
+
+.context-grid .content-block,
+.context-grid .about-block {
+    min-width: 0;
+}
+
+.about-block {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+}
+.context-escape { grid-column: 2; grid-row: 2; }
+.context-island { grid-column: 3; grid-row: 1; }
+.context-prison { grid-column: 3; grid-row: 3; }
+
+#context .content-block h2,
+#context .about-block h2 {
+    margin: 0 0 0px;
+}
+
+
+.about-block p {
+    margin: 0 0 14px;
+    font-size: 15px;
+    line-height: 21px;
+    letter-spacing: 0;
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 20px, #111 20px, #111 21px);
+}
+.about-meta { font-weight: 700; }
+.about-source-link {
+    color: inherit;
+    text-decoration: none;
+    padding: 1px 3px;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+.about-source-link:hover,
+.about-source-link:focus-visible {
+    color: #fffff9;
+    background: #050505;
+}
+
+/* Bilder bleiben innerhalb ihrer Spalte */
+
+.context-grid .content-block img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.85;
+    object-fit: cover;
+    object-position: center;
+    filter: contrast(1.2) grayscale(1) brightness(1) sepia(0.1);
+}
+
+/* 06 — NARRATIVES UND UNTERNAVIGATION */
+.narratives-page {
+    padding-top: 0;
+    position: relative;
+    width: 100%;
+}
+
+.sub-nav {
+    position: sticky;
+    top: 22px;
+    z-index: 90;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 6px;
+
+    margin: 50px 0 0px;
+    padding: 50px 0;
+
+    background: transparent;
+}
+.sub-nav::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -40px;
+    left: 0;
+    width: 100%;
+    height: 300px;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 249, 1) 0%,
+        rgba(255, 255, 249, 1) 30%,
+        rgba(255, 255, 249, 0.9) 50%,
+        rgba(255, 255, 249, 0.5) 75%,
+        rgba(255, 255, 249, 0) 100%
+    );
+
+    pointer-events: none;
+}
+.narrative-content {
+    position: relative;
+}
+
+/* SUB-NAVIGATION */
+.sub-nav a {
+    position: relative;
+    display: inline-block;
+    font-size: 18px;
+    line-height:0.5;
+    font-weight: normal;
+    text-decoration: none;
+    padding: 3px 8px;
+    color: black;
+    background: #fffff9;
+    z-index: 1;
+}
+
+/* Marker */
+.sub-nav a::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -10%;
+    width: 0;
+    height: 100%;
+    background: black;
+    z-index: -1;
+
+    clip-path: polygon(
+        2% 5%,
+        98% 0%,
+        100% 88%,
+        3% 100%
+    );
+
+    transform: rotate(0deg);
+    transition: width 0.35s ease;
+}
+
+/* Hover-Effekt */
+.sub-nav a:hover::before,
+.sub-nav a:focus-visible::before {
+    width: 100%;
+}
+
+/* Textfarbe bei Hover */
+.sub-nav a:hover,
+.sub-nav a:focus-visible {
+    color: black;
+}
+
+/* AKTIVER SUB-NAVIGATIONSPUNKT */
+body:has(#narratives:target) .sub-rock::before,
+body:has(#the-rock:target) .sub-rock::before,
+body:has(#behind-the-faces:target) .sub-faces::before,
+body:has(#masterplan:target) .sub-plan::before,
+body:has(#public-eye:target) .sub-eye::before,
+body:has(#never-found:target) .sub-found::before {
+    width: 100%;
+}
+
+body:has(#narratives:target) .sub-rock,
+body:has(#the-rock:target) .sub-rock,
+body:has(#behind-the-faces:target) .sub-faces,
+body:has(#masterplan:target) .sub-plan,
+body:has(#public-eye:target) .sub-eye,
+body:has(#never-found:target) .sub-found {
+    color: #fffff9;
+}
+.narrative { display: none; }
+#the-rock { display: block; }
+body:has(.narrative:target) #the-rock { display: none; }
+.narrative:target { display: block !important; }
+.narrative-caption {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 100;
+
+    width: fit-content;
+    margin: 0;
+background: transparent;
+padding: 0;
+    text-align: center;
+    font-size: 18px;
+    letter-spacing: .06em;
+
+
+    color: black;
+    pointer-events: none;
+}
+
+
+/* 07 — COLLAGE */
+
+.collage {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: center;
+        justify-content: center;
+    gap: 10px;
+    padding: 20px;
+}
+
+/* Einzelne Bilder */
+.collage-item,
+.collage-item2 {
+    display: flex;
+    position: relative;
+    width: auto;
+    flex: 0 0 auto;
+    min-width: 50px;
+    margin: -15px -10px;
+    overflow: visible;
+    opacity: 1;
+    transition: opacity .2s ease;
+}
+.collage-item {
+    height: 110px;
+}
+.collage-item2 {
+    height: 150px;
+}
+
+/* Bilder selbst */
+.collage-item img,
+.collage-item2 img {
+    display: block;
+    width: auto;
+    height: 100%;
+    object-fit: contain;
+    transition: transform .2s ease, opacity .2s ease;
+    filter:contrast(1.2) grayscale(1) brightness(1) sepia(0.1)
+}
+
+/* Zufällige Anordnung */
+.collage-item:nth-child(3n) {
+    margin-top: 20px;
+    transform: rotate(-1deg);
+}
+
+.collage-item:nth-child(3n+1) {
+    margin-top: -10px;
+    transform: rotate(3deg);
+}
+
+.collage-item:nth-child(3n+2) {
+    margin-top: 20px;
+    transform: rotate(-5deg);
+}
+
+/* Hover-Effekt */
+.collage:has(.collage-item:hover) .collage-item img {
+    opacity: 0.05;
+}
+
+.collage:has(.collage-item:hover) .collage-item:hover img {
+    opacity: 1;
+    transform: scale(1.5);
+}
+
+
+
+
+/* Zufällige Anordnung item2 */
+
+.collage-item2:nth-child(3n) {
+    margin-top: 20px;
+    transform: rotate(-1deg);
+}
+
+.collage-item2:nth-child(3n+2) {
+    margin-top: 20px;
+    transform: rotate(-5deg);
+}
+
+/* Hover-Effekt */
+.collage:has(.collage-item2:hover) .collage-item2 img {
+    opacity: 0.05;
+}
+
+.collage:has(.collage-item2:hover) .collage-item2:hover img {
+    opacity: 1;
+    transform: scale(1.5);
+}
+/* Verwandte Bilder */
+.collage:has(.group-all:hover) .group-all img,
+.collage:has(.group-morris:hover) .group-morris img,
+.collage:has(.group-west:hover) .group-west img,
+.collage:has(.group-john:hover) .group-john img,
+.collage:has(.group-clarence:hover) .group-clarence img,
+.collage:has(.group-dangerous:hover) .group-dangerous img,
+ .collage:has(.group-outside:hover) .group-outside img,
+.collage:has(.group-interior:hover) .group-interior img,
+.collage:has(.group-public-enemies:hover) .group-public-enemies img,
+.collage:has(.group-prison-image:hover) .group-prison-image img,
+.collage:has(.group-cell:hover) .group-cell img,
+.collage:has(.group-dummies:hover) .group-dummies img,
+.collage:has(.group-magazines:hover) .group-magazines img,
+.collage:has(.group-raft:hover) .group-raft img,
+.collage:has(.group-roof:hover) .group-roof img,
+.collage:has(.group-route:hover) .group-route img,
+.collage:has(.group-tools:hover) .group-tools img {
+    opacity: 1;
+
+}
+/* Gehoverte Bilder nach vorne */
+.collage-item:hover {
+    z-index: 10;
+}
+/* Dynamischer Titel der Related Groups */
+
+/* Ursprünglichen Untertitel ausblenden */
+.narrative-caption::after {
+    font-size: 18px;
+    color: black;
+    background: #fffff9;
+    padding: 3px 6px;
+}
+
+/* VERBINDUNGEN THE ROCK */
+/* GROUP OUTSIDE */
+#the-rock:has(.group-outside:hover) .narrative-caption::after {
+    content: "OUTSIDE";
+}
+
+/* GROUP INTERIOR */
+#the-rock:has(.group-interior:hover) .narrative-caption::after {
+    content: "INSIDE";
+}
+
+/* GROUP PUBLIC ENEMIES */
+#the-rock:has(.group-public-enemies:hover) .narrative-caption::after {
+    content: "PUBLIC INMATES";
+}
+
+/* GROUP PRISON IMAGE */
+#the-rock:has(.group-prison-image:hover) .narrative-caption::after {
+    content: "REPUTATION";
+}
+
+/* VERBINDUNGEN BEHIND THE FACES */
+/* GROUP ALL */
+#behind-the-faces:has(.group-all:hover) .narrative-caption::after {
+    content: "ALL";
+}
+
+/* GROUP MORRIS */
+#behind-the-faces:has(.group-morris:hover) .narrative-caption::after {
+    content: "FRANK MORRIS";
+}
+
+/* GROUP WEST */
+#behind-the-faces:has(.group-west:hover) .narrative-caption::after {
+    content: "ALLEN WEST";
+}
+
+/* GROUP JOHN */
+#behind-the-faces:has(.group-john:hover) .narrative-caption::after {
+    content: "JOHN ANGLIN";
+}
+
+/* GROUP CLARENCE */
+#behind-the-faces:has(.group-clarence:hover) .narrative-caption::after {
+    content: "CLARENCE ANGLIN";
+}
+
+/* GROUP DANGEROUS */
+#behind-the-faces:has(.group-dangerous:hover) .narrative-caption::after {
+    content: "DANGEROUS";
+}
+
+/* (MASTER)PLAN – Gruppierungen nach Bildordnern */
+#masterplan:has(.group-cell:hover) .narrative-caption::after { content: "CELL"; }
+#masterplan:has(.group-dummies:hover) .narrative-caption::after { content: "DUMMIES"; }
+#masterplan:has(.group-magazines:hover) .narrative-caption::after { content: "MAGAZINES"; }
+#masterplan:has(.group-raft:hover) .narrative-caption::after { content: "RAINCOAT"; }
+#masterplan:has(.group-roof:hover) .narrative-caption::after { content: "ROOF"; }
+#masterplan:has(.group-route:hover) .narrative-caption::after { content: "ROUTE"; }
+#masterplan:has(.group-tools:hover) .narrative-caption::after { content: "TOOLS"; }
+
+/* 08 — INDEX */
+
+
+
+.archive-page {
+    background:#fffff9;
+    color: #050505;
+    padding: 150px 22px 60px;
+}
+
+.index-table {
+    width: 100%;
+    font-family: "Courier New", monospace;
+    font-size: 18px;
+}
+
+/* TABELLENKOPF */
+
+.index-header,
+.index-row {
+    display: grid;
+    grid-template-columns:
+        0.3fr   /* ID */
+        2fr     /* TITLE */
+        1.5fr   /* Bildvorschau */
+        1fr     /* SOURCE */
+        1fr     /* NARRATIVE */
+        1fr;    /* SUB-NARRATIVE */
+
+    align-items: center;
+}
+
+.index-header {
+    font-weight:900;
+    padding: 0 5px 3px;
+    border-bottom: 2px solid #050505;
+    margin-bottom: 3px;
+}
+/* EINZELNE ZEILEN */
+
+.index-row {
+    position: relative;
+    text-transform: uppercase;
+    min-height: 15px;
+    padding: 1px 3px;
+    color: #050505;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.index-row::first-letter {
+    text-transform: uppercase;
+}
+
+.index-row:hover {
+    background: #050505;
+    color: #fffff9
+}
+
+/* BILDVORSCHAU */
+
+.preview-space {
+    position: relative;
+    display: block;
+    height: 100%;
+}
+
+.preview-space img {
+    position: absolute;
+    display: block;
+
+    width: 500px;
+    height: 200px;
+
+    object-fit: contain;
+
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+
+    opacity: 0;
+    visibility: hidden;
+
+    z-index: 10;
+    pointer-events: none;
+
+    transition: opacity 0.15s ease;
+    filter: contrast(1.2) grayscale(1) brightness(1) sepia(0.1);
+}
+
+.index-row:hover .preview-space img {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* IMAGE LIGHTBOX */
+
+.image-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #fffff9;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-lightbox:target {
+    display: flex;
+}
+
+.image-lightbox img {
+    max-width: 100vh;
+    max-height: 100vh;
+    width: 100vh;
+    height: 100vh;
+    object-fit: contain;
+    z-index: 2;
+    padding: 50px;
+}
+
+.lightbox-background {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    color: black;
+    font-family: "CuteTypewriter-Regular", monospace;
+    font-size: 100px;
+    text-decoration: none;
+    z-index: 3;
+}
+
+.lightbox-close:hover {
+    color: black;
+    scale:1.2;
+    transition: scale 0.2s ease-in-out;
+}
+
+/* LIGHTBOX CONTENT */
+
+.lightbox-content {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+
+    max-width: 1100px;
+    max-height: 90vh;
+}
+
+/* IMAGE */
+
+.lightbox-content img {
+    width: 100vh;
+    height: 100vh;
+    object-fit: contain;
+}
+
+/* CAPTION */
+
+.lightbox-caption {
+    width: 260px;
+    flex-shrink: 0;
+    color: black;
+    font-family: "CuteTypewriter-Regular", monospace;
+    text-align: left;
+    padding: 0px;
+}
+
+.lightbox-caption h2 {
+    font-size: 18px;
+    margin: 0 0 18px;
+    font-weight: bold;
+}
+
+.lightbox-caption p {
+    font-size: 18px;
+    line-height: 1.2;
+    margin: 0;
+}
+
+/* LIGHTBOX: NARRATIVES IM HINTERGRUND BEHALTEN */
+
+body:has(.image-lightbox:target) #home {
+    display: none;
+}
+
+body:has(.image-lightbox:target) #narratives {
+    display: block;
+}
+
+body:has(.image-lightbox:target) #behind-the-faces {
+    display: block;
+}
+body:has(.image-lightbox:target) #the-rock {
+    display: block;
+}
+body:has(.image-lightbox:target) #masterplan {
+    display: block;
+}
+body:has(.image-lightbox:target) #the-public-eye {
+    display: block;
+}
+body:has(.image-lightbox:target) #never-found {
+    display: block;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    .lightbox-content {
+        flex-direction: column;
+        gap: 20px;
+        max-height: 85vh;
+        overflow-y: auto;
+    }
+
+    .lightbox-content img {
+        max-width: 85vw;
+        max-height: 60vh;
+    }
+
+    .lightbox-caption {
+        width: 85vw;
+    }
+}
+
+/* 09 — RESPONSIVE */
+@media (max-width: 600px) {
+  .site-header { padding: 12px; }
+  .main-nav { justify-content: center; gap: 8px; }
+  .main-nav a { font-size: 18px; }
+  .page { padding: 22px 12px 45px; }
+  .sub-nav a { font-size: 18px; }
+  .collage { gap: 5px; }
+  .collage-item { height: 90px; }
+}
+@media (prefers-reduced-motion: reduce) { .collage-item img { transition: none; } }
+
+@media (max-width: 900px) {
+    .context-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .context-grid .about-block,
+    .context-grid .context-escape,
+    .context-grid .context-island,
+    .context-grid .context-prison {
+        grid-column: auto;
+        grid-row: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .context-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* Lightbox sizing for all narrative images */
+.image-lightbox .lightbox-content { width: min(1200px, 94vw); max-width: 94vw; max-height: 90vh; }
+.image-lightbox .lightbox-content img { width: auto; height: auto; max-width: min(75vw, 850px); max-height: 82vh; padding: 0; object-fit: contain; min-width: 0; }
+@media (max-width: 700px) { .image-lightbox .lightbox-content img { max-width: 88vw; max-height: 60vh; } }
+
+/* LANDINGPAGE — mixed narrative image field */
+#home.home-page {
+    position: relative;
+    height: 100%;
+    width: auto;
+    min-height: 0;
+    flex: 1;
+    padding: 0px;
+    justify-content: center;
+    align-items: stretch;
+    overflow: visible;
+    background: transparent;
+}
+.home-image-field {
+    position: absolute;
+    inset: 0;
+    padding: clamp(8px, 1vw, 18px);
+    overflow: visible;
+    pointer-events: none;
+}
+.home-image-link {
+    position: absolute;
+    display: block;
+    left: var(--x);
+    top: var(--y);
+    width: max-content;
+    height: clamp(8px, 1.05vw, 16px);
+    transform: rotate(var(--rotation));
+    pointer-events: auto;
+}
+.home-image-link:nth-child(1) { left: 62.8%; top: 46.9%; }
+.home-image-link:nth-child(2) { left: 42.5%; top: 82.5%; }
+.home-image-link:nth-child(48) { left: 50.6%; top: 30.7%; }
+.home-image-link:nth-child(49) { left: 6%; top: 90.5%; }
+.home-image-link:nth-child(50) { left: 40.1%; top: 12.8%; }
+.home-image-link:nth-child(6) { left: 19.5%; top: 63%; }
+.home-image-link:nth-child(7) { left: 42.8%; top: 21.9%; }
+.home-image-link:nth-child(8) { left: 10.3%; top: 72.3%; }
+.home-image-link:nth-child(9) { left: 63.8%; top: 0%; }
+.home-image-link:nth-child(10) { left: 19.5%; top: 39.3%; }
+.home-image-link:nth-child(11) { left: 31.6%; top: 35.2%; }
+.home-image-link:nth-child(12) { left: 43.8%; top: 14.5%; }
+.home-image-link:nth-child(13) { left: 71.7%; top: 24.6%; }
+.home-image-link:nth-child(14) { left: 6.5%; top: 89.6%; }
+.home-image-link:nth-child(15) { left: 2.5%; top: 61.5%; }
+.home-image-link:nth-child(16) { left: 29.1%; top: 30.9%; }
+.home-image-link:nth-child(17) { left: 55.3%; top: 6.2%; }
+.home-image-link:nth-child(18) { left: 2.1%; top: 96.2%; }
+.home-image-link:nth-child(19) { left: 56%; top: 26.6%; }
+.home-image-link:nth-child(20) { left: 78.5%; top: 6.2%; }
+.home-image-link:nth-child(21) { left: 33.2%; top: 68.3%; }
+.home-image-link:nth-child(22) { left: 86.2%; top: 35%; }
+.home-image-link:nth-child(23) { left: 3.5%; top: 55.7%; }
+.home-image-link:nth-child(24) { left: 75.3%; top: 16.9%; }
+.home-image-link:nth-child(25) { left: 23.3%; top: 90.9%; }
+.home-image-link:nth-child(26) { left: 25.2%; top: 50.7%; }
+.home-image-link:nth-child(27) { left: 64%; top: 40%; }
+.home-image-link:nth-child(28) { left: 52.1%; top: 55.2%; }
+.home-image-link:nth-child(29) { left: 61.5%; top: 11%; }
+.home-image-link:nth-child(30) { left: 50.7%; top: 66.7%; }
+.home-image-link:nth-child(31) { left: 33.9%; top: 81.7%; }
+.home-image-link:nth-child(32) { left: 22.3%; top: 56.9%; }
+.home-image-link:nth-child(33) { left: 54.2%; top: 32.4%; }
+.home-image-link:nth-child(34) { left: 69.4%; top: 34.3%; }
+.home-image-link:nth-child(35) { left: 50.3%; top: 62.6%; }
+.home-image-link:nth-child(36) { left: 23.7%; top: 44.9%; }
+.home-image-link:nth-child(37) { left: 11.6%; top: 68%; }
+.home-image-link:nth-child(38) { left: 24.6%; top: 77.7%; }
+.home-image-link:nth-child(39) { left: 83.1%; top: 29.1%; }
+.home-image-link:nth-child(40) { left: 41.8%; top: 43.2%; }
+.home-image-link:nth-child(41) { left: 83.5%; top: 11.6%; }
+.home-image-link:nth-child(42) { left: 83.5%; top: 20.7%; }
+.home-image-link:nth-child(43) { left: 57.3%; top: 18.3%; }
+.home-image-link:nth-child(44) { left: 80.6%; top: 38.9%; }
+.home-image-link:nth-child(45) { left: 5.8%; top: 77%; }
+.home-image-link:nth-child(46) { left: 40.8%; top: 39.1%; }
+.home-image-link:nth-child(47) { left: 59.4%; top: 44.4%; }
+.home-image-link:nth-child(48) { left: 4.5%; top: 50.5%; }
+.home-image-link:nth-child(49) { left: 34.7%; top: 25.8%; }
+.home-image-link:nth-child(50) { left: 34.2%; top: 63.6%; }
+.home-image-link:hover,
+.home-image-link:focus-visible {
+    z-index: 2;
+      transition: ease-in-out 0.15s;
+}
+.home-image-link:focus-visible {
+    outline: 1px solid #050505;
+
+}
+.home-image-link img {
+    display: block;
+    height: 120%;
+    width: auto;
+    max-width: none;
+    object-fit: contain;
+
+    opacity: 0.88;
+    filter: grayscale(0.2) contrast(1.05) brightness(1);
+
+    transition: 
+        filter 0.15s ease-in-out,
+        opacity 0.15s ease-in-out;
+
+    will-change: filter, opacity;
+}
+.home-title {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 50%;
+    display: block;
+    width: min(80vw, 1100px);
+    height: auto;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+/* ANDERE NARRATIVE: langsam schwarz werden */
+#home:has(.home-image-link[data-narrative="rock"]:hover, .home-image-link[data-narrative="rock"]:focus-visible) .home-image-link:not([data-narrative="rock"]) img,
+#home:has(.home-image-link[data-narrative="faces"]:hover, .home-image-link[data-narrative="faces"]:focus-visible) .home-image-link:not([data-narrative="faces"]) img,
+#home:has(.home-image-link[data-narrative="plan"]:hover, .home-image-link[data-narrative="plan"]:focus-visible) .home-image-link:not([data-narrative="plan"]) img,
+#home:has(.home-image-link[data-narrative="eye"]:hover, .home-image-link[data-narrative="eye"]:focus-visible) .home-image-link:not([data-narrative="eye"]) img,
+#home:has(.home-image-link[data-narrative="found"]:hover, .home-image-link[data-narrative="found"]:focus-visible) .home-image-link:not([data-narrative="found"]) img {
+    filter: grayscale(0) contrast(1) brightness(0);
+    opacity: 1;
+}
+
+/* AUSGEWÄHLTES NARRATIVE: normal sichtbar bleiben */
+#home:has(.home-image-link[data-narrative="rock"]:hover, .home-image-link[data-narrative="rock"]:focus-visible) .home-image-link[data-narrative="rock"] img,
+#home:has(.home-image-link[data-narrative="faces"]:hover, .home-image-link[data-narrative="faces"]:focus-visible) .home-image-link[data-narrative="faces"] img,
+#home:has(.home-image-link[data-narrative="plan"]:hover, .home-image-link[data-narrative="plan"]:focus-visible) .home-image-link[data-narrative="plan"] img,
+#home:has(.home-image-link[data-narrative="eye"]:hover, .home-image-link[data-narrative="eye"]:focus-visible) .home-image-link[data-narrative="eye"] img,
+#home:has(.home-image-link[data-narrative="found"]:hover, .home-image-link[data-narrative="found"]:focus-visible) .home-image-link[data-narrative="found"] img {
+    filter: grayscale(0) contrast(1) brightness(1);
+    opacity: 1;
+}
+body:not(:has(#context:target, #archive:target, #narratives:target, .narrative:target, .image-lightbox:target)) {
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+}
+body:not(:has(#context:target, #archive:target, #narratives:target, .narrative:target, .image-lightbox:target)) .site-header,
+body:not(:has(#context:target, #archive:target, #narratives:target, .narrative:target, .image-lightbox:target)) .main-nav {
+    background: transparent;
+}
+body:not(:has(#context:target, #archive:target, #narratives:target, .narrative:target, .image-lightbox:target)) > main { flex: 1; min-height: 0; }
+@media (max-width: 600px) {
+    .home-title {
+        width: 92vw;
+    }
+    .home-image-link {
+        width: 18vw;
+        height: 8px;
+    }
+    .home-image {
+        max-width: 40vw;
+    }
+}
+body:has(.home-lightbox:target) #home { display:flex; }
+body:has(.home-lightbox:target) #narratives { display:none; }
+
+/* THE PUBLIC EYE — Gruppierungen nach Bildordnern */
+#public-eye .collage-item2 {
+    width: auto;
+         max-width: 380px;
+    height: clamp(100px, 12vw, 140px);
+}
+#public-eye .collage-item2 img {
+    width: auto;
+    height: 100%;
+        max-width: 380px;
+    object-fit: contain;
+}
+#public-eye .collage:has(.collage-item2:focus-visible) .collage-item2 img { opacity: .05; }
+#public-eye .collage:has(.group-escape:hover) .group-escape img,
+#public-eye .collage:has(.group-escape:focus-visible) .group-escape img { opacity: 1; }
+#public-eye:has(.group-escape:hover, .group-escape:focus-visible) .narrative-caption::after { content: "ESCAPE"; }
+#public-eye .collage:has(.group-fbi:hover) .group-fbi img,
+#public-eye .collage:has(.group-fbi:focus-visible) .group-fbi img { opacity: 1; }
+#public-eye:has(.group-fbi:hover, .group-fbi:focus-visible) .narrative-caption::after { content: "FBI"; }
+#public-eye .collage:has(.group-headlines:hover) .group-headlines img,
+#public-eye .collage:has(.group-headlines:focus-visible) .group-headlines img { opacity: 1; }
+#public-eye:has(.group-headlines:hover, .group-headlines:focus-visible) .narrative-caption::after { content: "HEADLINES"; }
+#public-eye .collage:has(.group-hollywood:hover) .group-hollywood img,
+#public-eye .collage:has(.group-hollywood:focus-visible) .group-hollywood img { opacity: 1; }
+#public-eye:has(.group-hollywood:hover, .group-hollywood:focus-visible) .narrative-caption::after { content: "HOLLYWOOD"; }
+#public-eye .collage:has(.group-made-it:hover) .group-made-it img,
+#public-eye .collage:has(.group-made-it:focus-visible) .group-made-it img { opacity: 1; }
+#public-eye:has(.group-made-it:hover, .group-made-it:focus-visible) .narrative-caption::after { content: "MADE-IT"; }
+#public-eye .collage:has(.group-prison:hover) .group-prison img,
+#public-eye .collage:has(.group-prison:focus-visible) .group-prison img { opacity: 1; }
+#public-eye:has(.group-prison:hover, .group-prison:focus-visible) .narrative-caption::after { content: "PRISON"; }
+
+#public-eye .collage-item2:hover, #public-eye .collage-item2:focus-visible { z-index: 10; }
+#public-eye .collage-item2:focus-visible img { opacity: 1; transform: scale(1.5); }
+body:has(.public-eye-lightbox:target) #narratives .narrative { display: none; }
+body:has(.public-eye-lightbox:target) #narratives #public-eye { display: block; }
+body:has(.public-eye-lightbox:target) .sub-eye::before,
+body:has(.public-eye-lightbox:target) .nav-narratives::before { width: 100%; }
+body:has(.public-eye-lightbox:target) .sub-eye,
+body:has(.public-eye-lightbox:target) .nav-narratives { color: #fffff9; }
+body:has(.public-eye-lightbox:target) .nav-home::before { width: 0; }
+body:has(.public-eye-lightbox:target) .nav-home { color: black; }
+
+/* 10 — NEVER FOUND: folder group emphasis and labels */
+#never-found .collage-item2 {
+    width: auto;
+         max-width: 880px;
+    height: clamp(100px, 12vw, 140px);
+}
+#never-found .collage-item2 img {
+    width: auto;
+    height: 100%;
+        max-width: 880px;
+    object-fit: contain;
+}
+
+#never-found .collage-item2:hover,
+#never-found .collage-item2:focus-visible {
+    z-index: 10;
+}
+
+#never-found .collage:has(.collage-item2:focus-visible) .collage-item2 img {
+    opacity: .05;
+}
+
+#never-found .collage:has(.collage-item2:focus-visible) .collage-item2:focus-visible img {
+    opacity: 1;
+    transform: scale(1.5);
+}
+
+#never-found .collage:has(.group-drowned:hover, .group-drowned:focus-visible)
+    .group-drowned img,
+#never-found .collage:has(.group-failed-investigation:hover, .group-failed-investigation:focus-visible)
+    .group-failed-investigation img,
+#never-found .collage:has(.group-signs-of-life:hover, .group-signs-of-life:focus-visible)
+    .group-signs-of-life img,
+#never-found .collage:has(.group-traces:hover, .group-traces:focus-visible)
+    .group-traces img {
+    opacity: 1;
+}
+
+#never-found:has(.group-drowned:hover, .group-drowned:focus-visible) .narrative-caption::after {
+    content: "DROWNED";
+}
+
+#never-found:has(.group-failed-investigation:hover, .group-failed-investigation:focus-visible)
+    .narrative-caption::after {
+    content: "FAILED INVESTIGATION";
+}
+
+#never-found:has(.group-signs-of-life:hover, .group-signs-of-life:focus-visible)
+    .narrative-caption::after {
+    content: "SIGNS OF LIFE";
+}
+
+#never-found:has(.group-traces:hover, .group-traces:focus-visible) .narrative-caption::after {
+    content: "TRACES";
+}
+
+/* Keep the selected narrative visible behind its lightbox */
+body:has(.never-found-lightbox:target) #narratives .narrative {
+    display: none;
+}
+
+body:has(.never-found-lightbox:target) #narratives #never-found {
+    display: block;
+}
+
+body:has(.never-found-lightbox:target) .sub-found::before,
+body:has(.never-found-lightbox:target) .nav-narratives::before {
+    width: 100%;
+}
+
+body:has(.never-found-lightbox:target) .sub-found,
+body:has(.never-found-lightbox:target) .nav-narratives {
+    color: #fffff9;
+}
+
+body:has(.never-found-lightbox:target) .nav-home::before {
+    width: 0;
+}
+
+body:has(.never-found-lightbox:target) .nav-home {
+    color: black;
+}
+
+
+/* DETAIL VIEW — index metadata and subgroup navigation */
+.image-lightbox {
+    background: #fffff9;
+            padding: 75px 22px 60px;
+    overflow-y: auto;
+    color: #050505;
+
+}
+
+.image-lightbox:target {
+    display: grid;
+    grid-template-rows: 14vh auto minmax(0, 1fr);
+    align-items: stretch;
+    justify-content: stretch;
+}
+
+.image-lightbox .lightbox-close {
+    top: 3vh;
+    right: 2vw;
+    font: 80px/1 CuteTypewriter-Regular, sans-serif;
+}
+
+/* DETAIL INDEX — gleiche Schrift und Kopfgestaltung wie INDEX */
+.detail-index {
+    grid-row: 2;
+    font-family: 'CuteTypewriter-Regular';
+    font-size: 18px;
+}
+
+.detail-header,
+.detail-row {
+    display: grid;
+    grid-template-columns:
+        0.3fr   /* ID */
+        2fr     /* TITLE */
+        1.5fr   /* Vorschauplatz */
+        1fr     /* SOURCE */
+        1fr     /* NARRATIVE */
+        1fr;    /* SUB-NARRATIVE */
+    gap: 0;
+    align-items: center;
+}
+
+.detail-header {
+    font-family: 'CuteTypewriter-Regular';
+    font-size: 18px;
+    font-weight: 900;
+    text-transform: uppercase;
+    padding: 0 5px 3px;
+    border-bottom: 2px solid #050505;
+    margin-bottom: 3px;
+}
+
+.detail-row {
+    padding: 1px 3px;
+        text-transform: uppercase;
+}
+
+.detail-row span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.detail-source-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.detail-source-link:hover,
+.detail-source-link:focus-visible {
+    color: #fffff9;
+    background: #050505;
+}
+
+.image-lightbox .lightbox-content {
+    grid-row: 3;
+    display: grid;
+    grid-template-columns: 3vw minmax(0, 62fr) 4vw minmax(0, 26fr);
+    gap: 1vw;
+    width: 100%;
+    max-width: none;
+    max-height: none;
+    min-height: 0;
+    align-items: center;
+    padding-top: 9vh;
+    overflow: visible;
+}
+
+.image-lightbox .lightbox-content img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    min-height: 0;
+    object-fit: contain;
+    object-position: center;
+    padding: 0;
+}
+
+.detail-arrow {
+    font: 48px/1 CuteTypewriter-Regular, sans-serif;
+    text-decoration: none;
+    text-align: center;
+    color: #151515;
+}
+
+.detail-arrow:hover,
+.detail-arrow:focus-visible {
+    transform: scale(1.15);
+    transition: transform 0.2s ease-in-out;
+}
+
+.image-lightbox .lightbox-caption {
+    width: auto;
+    min-width: 0;
+    padding: 0 2vw;
+}
+
+.image-lightbox .lightbox-caption p {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.subcategory-captions {
+    display: none;
+}
+
+body:has(.image-lightbox[data-subcategory]:target) .subcategory-captions {
+    display: block;
+}
+
+.subcategory-caption {
+    display: none;
+    position: fixed;
+    z-index: 10001;
+    left: 84vw;
+    right: 2vw;
+    top: 55%;
+    width: auto;
+    color: black;
+    font-family: "CuteTypewriter-Regular", monospace;
+    font-size: 18px;
+    line-height: 1.2;
+    text-align: left;
+
+}
+
+.subcategory-caption p {
+    margin: 0;
+}
+
+body:has(.image-lightbox[data-subcategory="outside"]:target) .subcategory-caption[data-subcategory="outside"],
+body:has(.image-lightbox[data-subcategory="interior"]:target) .subcategory-caption[data-subcategory="interior"],
+body:has(.image-lightbox[data-subcategory="prison-image"]:target) .subcategory-caption[data-subcategory="prison-image"],
+body:has(.image-lightbox[data-subcategory="public-enemies"]:target) .subcategory-caption[data-subcategory="public-enemies"],
+body:has(.image-lightbox[data-subcategory="all"]:target) .subcategory-caption[data-subcategory="all"],
+body:has(.image-lightbox[data-subcategory="john"]:target) .subcategory-caption[data-subcategory="john"],
+body:has(.image-lightbox[data-subcategory="clarence"]:target) .subcategory-caption[data-subcategory="clarence"],
+body:has(.image-lightbox[data-subcategory="west"]:target) .subcategory-caption[data-subcategory="west"],
+body:has(.image-lightbox[data-subcategory="morris"]:target) .subcategory-caption[data-subcategory="morris"],
+body:has(.image-lightbox[data-subcategory="dangerous"]:target) .subcategory-caption[data-subcategory="dangerous"],
+body:has(.image-lightbox[data-subcategory="tools"]:target) .subcategory-caption[data-subcategory="tools"],
+body:has(.image-lightbox[data-subcategory="cell"]:target) .subcategory-caption[data-subcategory="cell"],
+body:has(.image-lightbox[data-subcategory="raft"]:target) .subcategory-caption[data-subcategory="raft"],
+body:has(.image-lightbox[data-subcategory="magazines"]:target) .subcategory-caption[data-subcategory="magazines"],
+body:has(.image-lightbox[data-subcategory="dummies"]:target) .subcategory-caption[data-subcategory="dummies"],
+body:has(.image-lightbox[data-subcategory="roof"]:target) .subcategory-caption[data-subcategory="roof"],
+body:has(.image-lightbox[data-subcategory="route"]:target) .subcategory-caption[data-subcategory="route"],
+body:has(.image-lightbox[data-subcategory="escape"]:target) .subcategory-caption[data-subcategory="escape"],
+body:has(.image-lightbox[data-subcategory="fbi"]:target) .subcategory-caption[data-subcategory="fbi"],
+body:has(.image-lightbox[data-subcategory="headlines"]:target) .subcategory-caption[data-subcategory="headlines"],
+body:has(.image-lightbox[data-subcategory="hollywood"]:target) .subcategory-caption[data-subcategory="hollywood"],
+body:has(.image-lightbox[data-subcategory="made-it"]:target) .subcategory-caption[data-subcategory="made-it"],
+body:has(.image-lightbox[data-subcategory="prison"]:target) .subcategory-caption[data-subcategory="prison"],
+body:has(.image-lightbox[data-subcategory="drowned"]:target) .subcategory-caption[data-subcategory="drowned"],
+body:has(.image-lightbox[data-subcategory="failed-investigation"]:target) .subcategory-caption[data-subcategory="failed-investigation"],
+body:has(.image-lightbox[data-subcategory="signs-of-life"]:target) .subcategory-caption[data-subcategory="signs-of-life"],
+body:has(.image-lightbox[data-subcategory="traces"]:target) .subcategory-caption[data-subcategory="traces"] {
+    display: block;
+}
+
+@media(max-width: 700px) {
+    .image-lightbox:target {
+        grid-template-rows: 75px auto auto;
+    }
+
+    .subcategory-caption {
+        left: 48px;
+        right: 48px;
+        top: auto;
+        bottom: 16px;
+        width: auto;
+        transform: none;
+    }
+
+    .image-lightbox .lightbox-close {
+        font-size: 48px;
+    }
+
+    .detail-index {
+        overflow-x: auto;
+    }
+
+    .detail-header,
+    .detail-row {
+        min-width: 650px;
+    }
+
+    .image-lightbox .lightbox-content {
+        grid-template-columns: 32px minmax(0,1fr) 32px;
+        padding-top: 24px;
+        gap: 8px;
+    }
+
+    .image-lightbox .lightbox-content img {
+        height: auto;
+        max-height: 65vh;
+    }
+
+    .image-lightbox .lightbox-caption {
+        grid-column: 2;
+        padding: 16px 0;
+    }
+
+    .detail-arrow {
+        font-size: 32px;
+    }
+}
